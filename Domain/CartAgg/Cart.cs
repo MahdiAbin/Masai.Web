@@ -9,8 +9,6 @@ namespace Shop.Domain.CartAgg
         {
 
         }
-
-
         public int UserId { get; private set; }
 
         public int Discount { get; private set; }
