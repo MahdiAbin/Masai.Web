@@ -1,8 +1,11 @@
 <Solution>
   <Folder Name="/Common/">
+    <Project Path="Common/Common.Application/Common.Application.csproj" Id="58648c7d-0bc9-438b-bb91-f2081472640c" />
     <Project Path="Common/Common.Domain/Common.Domain.csproj" Id="fe149c2e-0079-4bee-88fa-52831f065897" />
   </Folder>
   <Folder Name="/Shop/">
     <Project Path="Domain/Domain.csproj" />
+    <Project Path="Infrastructure/Infrastructure.csproj" Id="3f7ca1c1-2ff2-49bb-8207-d41813258a1c" />
+    <Project Path="Shop/Application/Application.csproj" Id="eb78c12f-9d2a-418c-8d85-305bd3cd42a2" />
   </Folder>
 </Solution>

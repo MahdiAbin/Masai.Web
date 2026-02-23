@@ -10,7 +10,7 @@ namespace Shop.Domain.UserAgg
     {
         private User()
         {
-            
+
         }
         public User(string fullName, PhoneNumber phoneNumber, string email, string password
             , IUserDomainService service)
@@ -30,7 +30,7 @@ namespace Shop.Domain.UserAgg
             AvatorName = "Default.jpg";
             IsActive = true;
             Addresses = new List<UserAddress>();
-            Roles = new List<UserRole> ();
+            Roles = new List<UserRole>();
         }
 
         public string FullName { get; private set; }
@@ -39,7 +39,6 @@ namespace Shop.Domain.UserAgg
         public string Password { get; private set; }
         public string AvatorName { get; private set; }
         public bool IsActive { get; private set; }
-        public DateTime ActiveDate { get; private set; }
 
         public List<UserAddress> Addresses { get; }
         public List<UserRole> Roles { get; }
@@ -49,7 +48,7 @@ namespace Shop.Domain.UserAgg
             , string avatorName, IUserDomainService service)
         {
             Guard(fullName, phoneNumber, email, password);
-            
+
             if (email != Email)
                 if (service.IsEmailExist(email))
                     throw new InvalidDomainDataException("ایمیل تکراری است");
@@ -76,9 +75,11 @@ namespace Shop.Domain.UserAgg
             NullOrEmptyDomainDataException.CheckString(avatarName, "عکس");
             AvatorName = avatarName;
         }
-      
+
         public void AddAddress(UserAddress address)
-        {
+        {   
+            if (!Addresses.Any())
+                address.ActiveAddress = true;
             Addresses.Add(address);
         }
         public void EditAddress(UserAddress address)
@@ -87,8 +88,10 @@ namespace Shop.Domain.UserAgg
 
             if (oldAddress == null)
                 throw new InvalidDomainDataException("آدرس پیدا نشد");
+            
             Addresses.Remove(oldAddress);
             Addresses.Add(address);
+
         }
         public void DeleteAddress(int addressId)
         {
@@ -113,9 +116,9 @@ namespace Shop.Domain.UserAgg
             Roles.AddRange(roles);
         }
 
-        public static User Register(PhoneNumber phoneNumber,string password,IUserDomainService service)
+        public static User Register(PhoneNumber phoneNumber, string password, IUserDomainService service)
         {
-            return new User("",phoneNumber,"",password,service);
+            return new User("", phoneNumber, "", password, service);
         }
         public void Guard(string fullName, PhoneNumber phoneNumber, string email, string password)
         {
@@ -129,7 +132,7 @@ namespace Shop.Domain.UserAgg
             if (!email.IsValidEmail())
                 throw new InvalidDomainDataException("ایمیل نامعتبر است");
 
-          
+
         }
     }
 }

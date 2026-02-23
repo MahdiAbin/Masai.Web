@@ -6,9 +6,9 @@ namespace Common.Domain.Repository
 {
     public interface IBaseRepository<T> where T : BaseEntity
     {
-        Task<T?> GetAsync(long id);
+        Task<T?> GetAsync(int id);
 
-        Task<T?> GetTracking(long id);
+        Task<T?> GetTracking(int id);
 
         Task AddAsync(T entity);
         void Add(T entity);
@@ -23,6 +23,6 @@ namespace Common.Domain.Repository
 
         bool Exists(Expression<Func<T, bool>> expression);
 
-        T? Get(long id);
+        T? Get(int id);
     }
 }

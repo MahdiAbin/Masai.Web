@@ -48,26 +48,26 @@ namespace Shop.Domain.OrderAgg
         public void RemoveItem(int itemId)
         {
             ChangeOrderGuard();
-            var item = Items.FirstOrDefault(x => x.ProductId == itemId);
+            var item = Items.FirstOrDefault(x => x.Id == itemId);
             if (item == null)
                 throw new NullOrEmptyDomainDataException("سفارش پیدا نشد");
             Items.Remove(item);
         }
-        public void IncreaseItemCount(int count, int itemId)
+        public void IncreaseItemCount( int itemId)
         {
             ChangeOrderGuard();
             var item = Items.FirstOrDefault(x => x.Id == itemId);
             if (item == null)
                 throw new NullOrEmptyDomainDataException("item");
-            item.IncreaseCount(count);
+            item.IncreaseCount(1);
         }
-        public void DecreaseItemCount(int count, int itemId)
+        public void DecreaseItemCount(int itemId)
         {
             ChangeOrderGuard();
             var item = Items.FirstOrDefault(x => x.Id == itemId);
             if (item == null)
                 throw new NullOrEmptyDomainDataException("item");
-            item.DecreaseCount(count);
+            item.DecreaseCount(1);
         }
         public void Finally()
         {

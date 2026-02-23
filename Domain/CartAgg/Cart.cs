@@ -9,6 +9,13 @@ namespace Shop.Domain.CartAgg
         {
 
         }
+
+        public Cart(int userId, int discount)
+        {
+            UserId = userId;
+            Discount = discount;
+        }
+
         public int UserId { get; private set; }
 
         public int Discount { get; private set; }

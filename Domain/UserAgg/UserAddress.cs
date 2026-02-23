@@ -10,9 +10,9 @@ namespace Shop.Domain.UserAgg
 {
     public class UserAddress : BaseEntity
     {
-        public UserAddress(long userId, string shire, string city, string postalCode
+        public UserAddress(int userId, string shire, string city, string postalCode
             , string postalAddress, PhoneNumber phoneNumber, string fullName
-            , string nationalCode, bool activeAddress)
+            , string nationalCode)
         {
             UserId = userId;
             Shire = shire;
@@ -22,7 +22,7 @@ namespace Shop.Domain.UserAgg
             PhoneNumber = phoneNumber;
             FullName = fullName;
             NationalCode = nationalCode;
-            ActiveAddress = activeAddress;
+            ActiveAddress = false;
         }
 
         public long UserId { get; internal set; }
@@ -33,7 +33,7 @@ namespace Shop.Domain.UserAgg
         public PhoneNumber PhoneNumber { get; private set; }
         public string FullName{get; private set;}
         public string NationalCode { get; private set; }
-        public bool ActiveAddress { get; private set; }
+        public bool ActiveAddress { get; internal set; }
 
 
         public void SetActive()

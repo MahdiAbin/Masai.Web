@@ -17,7 +17,7 @@ namespace Shop.Domain.OrderAgg
             NationalCode = nationalCode;
         }
 
-        public long OrderId { get; internal set; }
+        public int OrderId { get; internal set; }
         public string Shire { get; private set; }
         public string City { get; private set; }
         public string PostalCode { get; private set; }

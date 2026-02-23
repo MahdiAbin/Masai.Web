@@ -68,10 +68,10 @@ namespace Shop.Domain.ProductAgg
                 throw new NullOrEmptyDomainDataException("عکس پیدا نشد");
             images.Remove(image);
         }
-        public void SetSpecification(List<ProductSpecification> specifications)
+        public void SetSpecification(string key,string value)
         {
-            specifications.ForEach(s=>s.ProductId = Id);
-            Specifications=specifications;
+            var specification=new ProductSpecification(Id,key,value);
+            Specifications.Add(specification);
         }
 
         private void Guard(string title, string description,string imageName, int categoryId, string slug, int price, int discount)
